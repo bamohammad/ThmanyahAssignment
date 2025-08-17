@@ -40,15 +40,6 @@ class SearchVC: UIViewController {
         applyTheme()
     }
 
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        if isInitialLoad {
-            //
-            contentView.showInitialState()
-            isInitialLoad = false
-        }
-    }
-
     override func viewIsAppearing(_: Bool) {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             self.searchController.searchBar.becomeFirstResponder()
@@ -71,6 +62,7 @@ extension SearchVC {
         contentView.tableView.dataSource = self
         contentView.tableView.delegate = self
         contentView.tableView.refreshControl = refreshControl
+        contentView.showInitialState()
         setupNavigationBar()
         setupCellCallbacks()
         bind()
@@ -160,10 +152,10 @@ extension SearchVC {
 
     private func applyTheme() {
         let theme = ThemeManager.shared.currentTheme
-        
+
         //
         view.backgroundColor = UIColor(theme.colors.background)
-        
+
         //
         navigationController?.navigationBar.backgroundColor = UIColor(theme.colors.background)
         navigationController?.navigationBar.barTintColor = UIColor(theme.colors.primary)
@@ -171,14 +163,11 @@ extension SearchVC {
         navigationController?.navigationBar.titleTextAttributes = [
             .foregroundColor: UIColor(theme.colors.text)
         ]
-        
+
         //
         searchController.searchBar.backgroundColor = UIColor(theme.colors.background)
         searchController.searchBar.barTintColor = UIColor(theme.colors.primary)
         searchController.searchBar.tintColor = UIColor(theme.colors.primary)
-        
-        //
-//        contentView.backgroundColor = UIColor(theme.colors.background)
     }
 
     // MARK: - Cell Interaction Handlers

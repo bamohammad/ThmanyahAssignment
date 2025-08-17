@@ -25,16 +25,16 @@ struct SearchViewWrapper: UIViewControllerRepresentable {
 }
 
 struct SearchScreenView: View {
-    @StateObject private var viewModel: SearchViewModel
     @Environment(\.presentationMode) var presentationMode
     
-    init(viewModel: SearchViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
-    }
-    
     var body: some View {
-        SearchViewWrapper(viewModel: viewModel, dismissAction: { presentationMode.wrappedValue.dismiss() })
-            .ignoresSafeArea(.all)
-            .navigationBarHidden(true)
+        SearchViewWrapper(
+            viewModel: SearchViewModel(
+                useCase: DIContainer.shared.resolve(SearchUseCase.self)
+            ),
+            dismissAction: { presentationMode.wrappedValue.dismiss() }
+        )
+        .ignoresSafeArea(.all)
+        .navigationBarHidden(true)
     }
 }

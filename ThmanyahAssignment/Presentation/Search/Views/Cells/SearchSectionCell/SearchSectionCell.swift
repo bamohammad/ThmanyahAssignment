@@ -53,23 +53,6 @@ class SearchSectionCell: UITableViewCell {
         collectionView.dataSource = self
         collectionView.backgroundColor = .clear
         collectionView.showsHorizontalScrollIndicator = false
-        
-        //
-//        if let layout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout {
-//            layout.scrollDirection = .horizontal
-//            layout.minimumLineSpacing = UIConstants.Spacing.medium
-//            layout.minimumInteritemSpacing = UIConstants.Spacing.small
-//            layout.sectionInset = UIEdgeInsets(
-//                top: 0,
-//                left: UIConstants.Spacing.large,
-//                bottom: 0,
-//                right: UIConstants.Spacing.large
-//            )
-//            
-//            //
-//            let itemHeight = collectionView.frame.height > 0 ? collectionView.frame.height - UIConstants.Spacing.large : 200
-////            layout.itemSize = CGSize(width: itemHeight * 0.5, height: itemHeight)
-//        }
     }
     
 

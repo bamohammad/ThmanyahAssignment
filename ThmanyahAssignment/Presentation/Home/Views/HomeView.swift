@@ -100,11 +100,7 @@ private struct TopHeaderSection: View {
             Spacer()
             
             // Search navigation
-            NavigationLink(destination: SearchScreenView(
-                viewModel: SearchViewModel(
-                    useCase: DIContainer.shared.resolve(SearchUseCase.self)
-                )
-            )) {
+            NavigationLink(destination: SearchScreenView()) {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 20, weight: .medium))
                     .foregroundColor(theme.colors.text)

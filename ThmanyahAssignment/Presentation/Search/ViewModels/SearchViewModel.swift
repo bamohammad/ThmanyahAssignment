@@ -10,7 +10,7 @@ import Combine
 
 @MainActor
 final class SearchViewModel: ObservableObject {
-    @Published private(set) var state: Loadable<SearchResult> = .loading
+    @Published private(set) var state: Loadable<SearchResult> = .idle
     @Published var searchQuery: String = ""
     
     private let useCase: SearchUseCase
@@ -63,7 +63,6 @@ final class SearchViewModel: ObservableObject {
             
             do {
                 let result = try await useCase.execute(query: query)
-                // Convert single SearchResult to array for UIKit compatibility
                 state = .loaded(result)
             } catch {
                 state = .failed(error)
